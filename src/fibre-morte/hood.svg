@@ -1,0 +1,9 @@
+<svg class="hood" viewBox="0 0 370 252" aria-hidden="true">
+ <g fill="#292a2b" stroke="#9d9b99" stroke-width="1.5" stroke-linejoin="round">
+ <path d="M151 53C143 30 155 3 185 3S227 30 219 53L268 72 342 194 309 211 267 136 268 240H102L103 136 61 211 28 194 102 72Z"/>
+ <path fill="none" d="M102 72Q118 93 103 136M268 72Q252 93 267 136M102 223H268M40 179 70 195M330 179 301 195M159 171H211L230 208H140Z"/>
+ <path d="M151 53Q185 79 219 53C215 8 155 8 151 53Z" fill="#141516"/></g>
+ <g stroke="#ff8950" stroke-width="2" fill="none" stroke-linecap="round"><path d="M102 115H268M102 163H268M102 232H268M220 53V240" stroke-dasharray="4 5"/>
+ <path d="M102 109v12M268 109v12M102 157v12M268 157v12M102 226v12M268 226v12M214 53h12M214 240h12"/>
+ </g><g fill="#ff8950"><circle cx="100" cy="115" r="12"/><circle cx="100" cy="163" r="12"/><circle cx="100" cy="232" r="12"/><circle cx="220" cy="53" r="12"/></g>
+ <g fill="#121314" font-size="15" font-family="monospace" font-weight="bold" text-anchor="middle"><text x="100" y="120">A</text><text x="100" y="168">B</text><text x="100" y="237">C</text><text x="220" y="58">D</text></g></svg>

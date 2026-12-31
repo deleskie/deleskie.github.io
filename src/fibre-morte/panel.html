@@ -1,0 +1,136 @@
+<div class="studio">
+  <header>
+    <a href="../" aria-label="Fibre Morte collection" class="brand"
+      ><svg aria-hidden="true" viewBox="0 0 120 114">
+        <path
+          fill="currentColor"
+          d="M0 0H120V16H0Z M0 36H120V52H76L68 60V104L60 114L52 104V60L44 52H0Z M0 72H34V88H0Z M86 72H120V88H86Z"
+        /></svg
+      >FIBRE MORTE</a
+    >
+    <nav aria-label="Fit tools">
+      <button type="button" data-guide>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3" /></svg
+        >How to measure
+      </button>
+      <button type="button" data-chart>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="1" />
+          <path d="M2 10h20M2 15h20M9 10v10M16 10v10" /></svg
+        >Size chart
+      </button>
+      <button
+        type="button"
+        class="close"
+        data-exit
+        aria-label="Close fit finder"
+        hidden
+      >
+        ×
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="photo">
+      <div class="model">
+        <img alt="" class="portrait" />
+        <div class="guides">
+          <button type="button" data-mark="0" aria-label="Measure chest width">
+            <b>A</b>
+          </button>
+          <button type="button" data-mark="1" aria-label="Measure belly width">
+            <b>B</b>
+          </button>
+          <button type="button" data-mark="2" aria-label="Measure hem width">
+            <b>C</b>
+          </button>
+          <button type="button" data-mark="3" aria-label="Measure front length">
+            <b>D</b>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="toggle" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          <path class="strike" d="M3 3 21 21" /></svg
+        ><span>Hide guides</span>
+      </button>
+      <div class="caption">
+        <div>
+          <span class="meta type"></span><strong class="product"></strong>
+        </div>
+        <div class="views">
+          <button type="button" aria-pressed="true">Front</button
+          ><button type="button" aria-pressed="false">Back</button>
+        </div>
+      </div>
+    </div>
+    <section class="workspace" aria-label="Size finder">
+      <div class="content">
+        <div class="meta eyebrow">
+          <span>Fit studio</span><span class="preview">Sample data</span>
+        </div>
+        <h1 tabindex="-1">Find your fit</h1>
+        <p class="intro">
+          Lay your favorite hoodie flat and measure across it without
+          stretching. We’ll find the closest size.
+        </p>
+        <div class="choices" role="group" aria-label="Hoodie style"></div>
+        <div class="topline">
+          <strong class="sectionLabel">Your measurements</strong>
+          <div role="group" class="units" aria-label="Measurement unit">
+            <button type="button" aria-pressed="true" aria-label="Inches">
+              in</button
+            ><button
+              type="button"
+              aria-pressed="false"
+              aria-label="Centimetres"
+            >
+              cm
+            </button>
+          </div>
+        </div>
+        <form novalidate autocomplete="off">
+          <div class="inputs"></div>
+          <p class="hint">
+            <span aria-hidden="true">i</span><span id="tip"></span>
+          </p>
+          <p class="error" role="alert" hidden></p>
+          <button class="primary" type="submit">Find my size</button>
+          <div class="extra">
+            <button type="button" class="example">
+              Try example measurements</button
+            ><button type="button" class="reset">Clear</button>
+          </div>
+        </form>
+        <div class="result" hidden>
+          <p class="explain"></p>
+          <div class="matrix"></div>
+          <p class="caveat"></p>
+          <a class="primary" hidden></a>
+          <button type="button" class="edit primary">Edit measurements</button>
+          <div class="extra">
+            <button type="button" data-chart>See full size chart</button
+            ><button type="button" class="reset">Start over</button>
+          </div>
+        </div>
+        <p class="disclosure"></p>
+        <p class="terms">
+          <a href="../#collection">View collection</a
+          ><a href="../#exchanges">Exchange terms</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalbar">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="close" aria-label="Close">×</button>
+      </div>
+      <div class="body"></div>
+    </div>
+  </dialog>
+</div>

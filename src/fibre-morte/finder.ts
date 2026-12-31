@@ -1,0 +1,378 @@
+import {
+  DEMO,
+  FIELDS,
+  CUTS,
+  LABELS,
+  readValue,
+  compareFit,
+  validValue,
+  validChart,
+  type Chart,
+} from "./engine";
+import PANEL from "./panel.html";
+import DIAGRAM from "./hood.svg";
+import STYLE from "./studio.css";
+type Match = ReturnType<typeof compareFit>["best"];
+function init(el: HTMLElement) {
+  const choices = DEMO;
+  if (!choices.every((c) => validChart(c, true))) return;
+  const images = {
+    relay: "../images/relay.webp",
+    offset: "../images/offset.webp",
+  };
+  const root = el.attachShadow({ mode: "open" });
+  root.innerHTML = "<style>" + STYLE + "</style>" + PANEL;
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
+    root.querySelector<T>(selector)!;
+  const $$ = <T extends HTMLElement = HTMLElement>(selector: string) => [
+    ...root.querySelectorAll<T>(selector),
+  ];
+  const dialog = $<HTMLDialogElement>(".studio > dialog");
+  const cap = $("h1"),
+    form = $("form"),
+    result = $(".result"),
+    photo = $(".photo"),
+    help = $("#tip");
+  let chart =
+      choices.find(
+        (c) => c.cut === new URLSearchParams(location.search).get("cut"),
+      ) || choices[0],
+    unit = "in",
+    selected = 0,
+    showGuide = true,
+    back = false;
+  let original: (number | null)[] = [null, null, null, null];
+  const mult = () => (unit === "in" ? 1 : 2.54);
+  const number = (v: number) => String(Math.round(v * mult() * 100) / 100);
+  const size = (v: number) => number(v) + " " + unit;
+  const drop = () => size(chart.drop);
+  const labels = FIELDS.map((v, k) => String.fromCharCode(65 + k));
+  const tips = () => [
+    "Measure straight across the chest between the underarm seams.",
+    `Measure across the belly, ${drop()} below the underarm seams.`,
+    "Measure straight across the bottom band without stretching it.",
+    "Measure from the high shoulder beside the neck to the front hem.",
+  ];
+  const marks = $$("[data-mark]");
+  const head = () => CUTS[chart.cut][0];
+  const productButtons = $(".choices");
+  const tone = (b: HTMLElement, value: boolean) =>
+    b.setAttribute("aria-pressed", String(value));
+  $(".disclosure").textContent =
+    "Preview only. The measurements are examples. We’ll verify each size on physical samples before orders open.";
+  FIELDS.forEach((field, k) => {
+    const label = document.createElement("label");
+    label.innerHTML = `<span class="field"><b aria-hidden="true" class="letter">${labels[k]}</b>${field}</span><span class="box"><input type="text" autocomplete="off" inputmode="decimal" placeholder="0.00" maxlength="12" aria-describedby="tip"><span>in</span></span>`;
+    $(".inputs").appendChild(label);
+  });
+  const inputs = $$<HTMLInputElement>("input");
+  const fieldNames = $$(".inputs label");
+  const descriptions = $$(".box span");
+  function active(k: number, focus = false) {
+    selected = k;
+    marks.forEach((b, i) => b.classList.toggle("active", k === i));
+    fieldNames.forEach((b, i) => b.classList.toggle("active", k === i));
+    help.textContent = tips()[k];
+    if (focus) inputs[k].focus();
+  }
+  function displayPhoto() {
+    photo.classList.toggle("back", back);
+    $(".guides").hidden = !showGuide;
+    $<HTMLImageElement>(".portrait").alt =
+      `${head()} hoodie, ${back ? "back" : "front"} view`;
+    tone($(".toggle"), showGuide);
+    $(".toggle span").textContent = showGuide ? "Hide guides" : "Show guides";
+    $$(".views button").forEach((b, i) => tone(b, Boolean(i) === back));
+  }
+  $(".toggle").onclick = () => {
+    showGuide = !showGuide;
+    displayPhoto();
+  };
+  $$(".views button").forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        back = Boolean(i);
+        displayPhoto();
+      }),
+  );
+  function selectChart(c: Chart) {
+    const changed = c !== chart;
+    const newDrop = c.drop !== chart.drop;
+    chart = c;
+    if (changed && newDrop) {
+      original[1] = null;
+      inputs[1].value = "";
+      start(false);
+      active(1);
+      help.textContent = "The measuring point changed. " + tips()[1];
+    }
+    $<HTMLImageElement>(".portrait").src = images[c.cut];
+    $(".product").textContent = head();
+    $(".type").textContent = CUTS[c.cut][1];
+    $$(".choices button").forEach((b, i) => tone(b, choices[i] === c));
+    const coords =
+      c.cut === "relay"
+        ? [
+            [23.8, 46.8, 52.4],
+            [24.1, 62.3, 51.8],
+            [25.7, 81.4, 48.6],
+            [62, 25.3, 58.7],
+          ]
+        : [
+            [26, 47.5, 48],
+            [27, 63.5, 46],
+            [27, 82.5, 46],
+            [62.5, 22, 64],
+          ];
+    coords.forEach(
+      ([x, y, w], i) =>
+        (marks[i].style.cssText = `--x:${x}%;--y:${y}%;--w:${w}%`),
+    );
+    displayPhoto();
+    if (!result.hidden) showResult(false);
+  }
+  choices.forEach((c) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<span class="thumb"><img alt=""></span><span><strong>${CUTS[c.cut][0]}</strong><small>${CUTS[c.cut][1]}</small></span>`;
+    b.querySelector("img")!.src = images[c.cut];
+    b.onclick = () => {
+      selectChart(c);
+      if (!form.hidden) active(selected);
+    };
+    productButtons.appendChild(b);
+  });
+  function error(k?: number, message?: string) {
+    const a = $(".error");
+    a.hidden = message === undefined;
+    a.textContent = message || "";
+    inputs.forEach((inp, i) =>
+      inp.setAttribute("aria-invalid", String(i === k)),
+    );
+    if (k !== undefined) {
+      active(k, true);
+      inputs[k].setAttribute("aria-describedby", "tip alert");
+    } else inputs.forEach((inp) => inp.setAttribute("aria-describedby", "tip"));
+  }
+  $(".error").id = "alert";
+  inputs.forEach((inp, i) => {
+    inp.onfocus = () => {
+      active(i);
+      if (back) {
+        back = false;
+        displayPhoto();
+      }
+    };
+    inp.oninput = () => {
+      original[i] = null;
+      error();
+    };
+  });
+  marks.forEach(
+    (btn, i) =>
+      (btn.onclick = () => {
+        if (form.hidden) start(false);
+        active(i, true);
+      }),
+  );
+  function changeUnits(to: string) {
+    if (unit === to) return;
+    for (const [i, b] of inputs.entries()) {
+      if (b.value.trim() && !Number.isFinite(readValue(b.value))) {
+        dialog.close();
+        error(
+          i,
+          "Check this number before changing units. Try 28.5 or 28 1/2.",
+        );
+        return;
+      }
+    }
+    const from = mult();
+    unit = to;
+    inputs.forEach((b, i) => {
+      if (b.value.trim()) {
+        original[i] ??= readValue(b.value) / from;
+        b.value = number(original[i]);
+      }
+      descriptions[i].textContent = unit;
+    });
+    $$(".topline .units button").forEach((b) =>
+      tone(b, b.textContent?.trim() === unit),
+    );
+    error();
+    active(selected);
+    if (!result.hidden) showResult(false);
+    if (dialog.open) showModal(dialog.dataset.kind!);
+  }
+  function hookUnits() {
+    $$(".units button").forEach((b) => {
+      tone(b, b.textContent?.trim() === unit);
+      b.onclick = () => changeUnits(b.textContent!.trim());
+    });
+  }
+  function start(focus = true) {
+    cap.textContent = "Find your fit";
+    form.hidden = false;
+    result.hidden = true;
+    $(".intro").hidden = false;
+    $(".sectionLabel").textContent = "Your measurements";
+    error();
+    active(selected, focus);
+  }
+  function clear(focus = true) {
+    inputs.forEach((inp, i) => {
+      inp.value = "";
+      original[i] = null;
+    });
+    selected = 0;
+    showGuide = true;
+    back = false;
+    displayPhoto();
+    start(focus);
+    $(".matrix").replaceChildren();
+    $(".explain").textContent = "";
+    $(".caveat").textContent = "";
+  }
+  $$(".reset").forEach((b) => (b.onclick = () => clear()));
+  $(".example").onclick = () => {
+    [29, 28.25, 26.5, 30.75].forEach((v, i) => {
+      inputs[i].value = number(v);
+      original[i] = v;
+    });
+    error();
+    active(1);
+    help.textContent =
+      "Example loaded. Find your size, or change any measurement.";
+  };
+  const noun = ["the chest", "the belly", "the hem", "the front"];
+  const relation = (v: number, i: number) =>
+    i === 3 ? (v < 0 ? "shorter" : "longer") : v < 0 ? "narrower" : "wider";
+  function explain(best: Match, other: Match, state: string) {
+    const tighter = best.dif.findIndex((d, i) => i < 3 && d < -0.05);
+    const k =
+      best.dif[1] < -0.05
+        ? 1
+        : tighter >= 0
+          ? tighter
+          : best.dif.map(Math.abs).indexOf(Math.max(...best.dif.map(Math.abs)));
+    const delta = best.dif[k];
+    const how = `${size(Math.abs(delta))} ${relation(delta, k)} ${k === 3 ? "in" : "at"} ${noun[k]}`;
+    if (state === "outside")
+      return `Even the closest option, ${best.size}, is ${how}. Check the four measurements and units before choosing a size.`;
+    if (state === "between") {
+      const small = best.i < other.i ? best : other,
+        big = small === best ? other : best;
+      return `Both sizes are close. ${big.size} gives you ${size(big.flat[1] - small.flat[1])} more width through the belly than ${small.size}. Compare the length below.`;
+    }
+    if (best.dif[1] < -0.15 && other.i > best.i && other.dif[1] > 0)
+      return `${best.size} is ${how} than yours. For more room, ${other.size} adds ${size(other.dif[1])} at the belly compared with yours.`;
+    if (Math.abs(delta) < 0.01)
+      return "All four flat measurements match your favorite hoodie.";
+    return `${best.size} is closest overall. It’s ${how} than your favorite hoodie.`;
+  }
+  function showResult(scroll = true) {
+    const values = inputs.map(
+      (b, i) => original[i] ?? readValue(b.value) / mult(),
+    );
+    const bad = values.findIndex((v, i) => !validValue(v, i));
+    if (bad >= 0) {
+      const a = FIELDS[bad];
+      return error(
+        bad,
+        !inputs[bad].value.trim()
+          ? `Enter the ${a.toLowerCase()} in ${unit === "in" ? "inches" : "centimetres"}.`
+          : `Check ${a.toLowerCase()}. Use a flat measurement in ${unit === "in" ? "inches" : "centimetres"}. Enter decimals or fractions like 28 1/2.`,
+      );
+    }
+    original = values.slice();
+    error();
+    const { state, best, alternate: alt } = compareFit(chart, values);
+    form.hidden = true;
+    result.hidden = false;
+    $(".intro").hidden = true;
+    cap.textContent =
+      state === "match"
+        ? `Try ${best.size}`
+        : state === "between"
+          ? `${LABELS[Math.min(best.i, alt.i)]} or ${LABELS[Math.max(best.i, alt.i)]}?`
+          : "No close match";
+    $(".sectionLabel").textContent = head() + " comparison";
+    $(".explain").textContent = explain(best, alt, state);
+    const cell = (v: number, h = false) =>
+      `<td${h ? ' class="highlight"' : ""}>${number(v)}</td>`;
+    $(".matrix").innerHTML =
+      `<table aria-label="Flat hoodie dimensions in ${unit}"><thead><tr><th scope="col">Flat (${unit})</th><th scope="col">Yours</th><th scope="col" class="highlight">${best.size}</th><th scope="col">${alt.size}</th></tr></thead><tbody>${FIELDS.map((field, k) => `<tr><th scope="row">${field}</th>${cell(values[k])}${cell(best.flat[k], true)}${cell(alt.flat[k])}</tr>`).join("")}</tbody></table>`;
+    const tip =
+      state === "outside"
+        ? "We’d suggest checking with the studio before ordering."
+        : state === "between"
+          ? "Compare both sizes before ordering."
+          : "Check the belly and front length for a comfortable seated fit.";
+    $(".caveat").textContent = tip;
+    if (scroll) {
+      cap.focus({ preventScroll: true });
+      if (
+        cap.getBoundingClientRect().top < 0 ||
+        cap.getBoundingClientRect().bottom > innerHeight
+      )
+        cap.scrollIntoView({ block: "start" });
+    }
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    showResult();
+  };
+  $(".edit").onclick = () => start();
+  function showModal(kind: string) {
+    const guide = kind === "guide";
+    dialog.dataset.kind = kind;
+    $("#modalTitle").textContent = guide ? "How to measure" : "Size chart";
+    const body = $(".body");
+    let html = `<div class="topline"><strong>${guide ? "Your favorite hoodie" : head()}</strong>${$(".units").outerHTML}</div>`;
+    if (guide) {
+      html += `<p>Zip up your hoodie, lay it face up and smooth it flat. Measure a single layer from edge to edge. Don’t double the widths.</p>${DIAGRAM}${tips()
+        .map(
+          (text, k) =>
+            `<div class="choiceRow"><b class="letter">${labels[k]}</b><div><strong>${FIELDS[k]}</strong>${text}</div></div>`,
+        )
+        .join("")}`;
+    } else {
+      html += `<p>${"Sample data only. "}Flat garment measurements in ${unit === "in" ? "inches" : "centimetres"}. Measure the belly ${drop()} below the underarms.</p><table><thead><tr>${["Size", "Chest", "Belly", "Hem", "Length"].map((v) => `<th scope="col">${v}</th>`).join("")}</tr></thead><tbody>${chart.sizes.map((row) => `<tr><th scope="row">${row.size}</th>${row.flat.map((v) => `<td>${number(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+    body.innerHTML = html;
+    hookUnits();
+    if (!dialog.open) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    } else
+      body
+        .querySelector<HTMLElement>('[aria-pressed="true"]')!
+        .focus({ preventScroll: true });
+  }
+  $$("[data-guide]").forEach((b) => (b.onclick = () => showModal("guide")));
+  $$("[data-chart]").forEach((b) => (b.onclick = () => showModal("chart")));
+  $(".modalbar button").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  hookUnits();
+  selectChart(chart);
+  active(0);
+}
+if (!customElements.get("fm-hoodie-fit"))
+  customElements.define(
+    "fm-hoodie-fit",
+    class extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+        try {
+          init(this);
+        } catch (err) {
+          console.warn(
+            "Check the garment chart before enabling the fit finder.",
+            err,
+          );
+        }
+      }
+    },
+  );
