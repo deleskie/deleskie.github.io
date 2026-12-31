@@ -95,7 +95,8 @@
         <form novalidate autocomplete="off">
           <div class="inputs"></div>
           <p class="hint">
-            <span aria-hidden="true">i</span><span id="tip"></span>
+            <span aria-hidden="true">i</span
+            ><span id="tip" aria-live="polite"></span>
           </p>
           <p class="error" role="alert" hidden></p>
           <button class="primary" type="submit">Find my size</button>
@@ -106,19 +107,26 @@
           </div>
         </form>
         <div class="result" hidden>
-          <p class="explain"></p>
+          <p class="explain" aria-live="polite"></p>
           <div class="matrix"></div>
           <p class="caveat"></p>
-          <a class="primary" hidden></a>
+
           <button type="button" class="edit primary">Edit measurements</button>
           <div class="extra">
             <button type="button" data-chart>See full size chart</button
             ><button type="button" class="reset">Start over</button>
           </div>
         </div>
+        <button class="undo" hidden type="button">
+          Restore my measurements
+        </button>
+        <label class="remember"
+          ><input type="checkbox" /> Keep measurements in this tab</label
+        >
         <p class="disclosure"></p>
         <p class="terms">
-          <a href="../#collection">View collection</a
+          <a data-return href="../">View piece</a
+          ><a href="../#collection">View collection</a
           ><a href="../#exchanges">Exchange terms</a>
         </p>
       </div>

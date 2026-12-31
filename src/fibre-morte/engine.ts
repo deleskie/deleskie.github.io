@@ -82,14 +82,18 @@ export function compareFit(chart: Chart, values: number[]) {
       const dif = item.flat.map(
         (n, k) => Math.round((n - values[k]) * 10000) / 10000,
       );
-      const close = dif.every((v, k) => v >= -lower[k] && v <= upper[k]);
+      const excess = dif.map((v, k) =>
+        Math.max(-lower[k] - v, v - upper[k], 0),
+      );
+      const close = excess.every((v) => v === 0);
+      const reason = close ? null : excess.indexOf(Math.max(...excess));
       // Penalize lost space more strongly, particularly at the midsection.
       const score = dif.reduce(
         (sum, d, k) =>
           sum + weights[k] * d * d * (d < 0 ? [1.65, 2, 1.15, 1.3][k] : 1),
         0,
       );
-      return { ...item, dif, close, score, i };
+      return { ...item, dif, close, reason, score, i };
     })
     .sort((a, b) => a.score - b.score || b.i - a.i);
   const possible = ranked.filter((x) => x.close);

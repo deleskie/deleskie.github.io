@@ -1,31 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
+    <title>Fibre Morte — The collection</title>
     <meta
       name="description"
-      content="Fibre Morte. Explore the first collection, the story of the Spine and a preview of our hoodie fit finder."
+      content="The first release, numbered editions and design studies from Fibre Morte."
+    />
+    <meta property="og:title" content="Fibre Morte · Collection 01" />
+    <meta
+      property="og:image"
+      content="https://www.deleskie.com/fibre-morte/images/passage.webp"
+    />
+    <meta
+      property="og:description"
+      content="Collection preview. Discover the pieces and their story."
     />
     <meta name="theme-color" content="#101113" />
-    <title>Fibre Morte — The first release</title>
     <link rel="icon" href="images/spine.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="collection.css" />
-    <script src="collection.js" defer></script>
+    <link rel="stylesheet" href="collection.css?v=2" />
+    <script src="collection.js?v=2" defer></script>
   </head>
   <body>
-    <a href="#collection" class="skip">Skip to collection</a>
+    <a class="skip" href="#collection">Skip to collection</a>
     <header id="top">
-      <a href="#top" class="wordmark"
-        ><img width="29" height="28" alt="" src="images/spine.svg" />FIBRE
-        MORTE</a
+      <a class="wordmark" href="#top"
+        ><img width="29" height="28" alt="" src="images/spine.svg" />FIBRE MORTE</a
       >
       <nav aria-label="Main">
-        <a href="#collection">Collection</a><a href="#archives">The Archives</a
-        ><a href="#exchanges">Exchanges</a>
+        <a href="#collection">Collection</a><a href="#editions">Editions</a
+        ><a href="#sanctuary">Sanctuary</a><a href="#archives">The Archives</a>
       </nav>
-      <a href="fit/" class="studio"
+      <a class="studio" href="fit/"
         ><svg
           width="20"
           height="20"
@@ -43,9 +51,9 @@
       <section class="hero" aria-labelledby="title">
         <div class="photo">
           <img
-            alt="The silver Spine at the hem of a black hoodie, seen from behind in an underground passage"
-            width="1024"
-            height="1280"
+            alt="A silver Spine at the hem of a black hoodie in the passage beneath the city"
+            width="1122"
+            height="1402"
             fetchpriority="high"
             src="images/passage.webp"
           />
@@ -54,12 +62,12 @@
           <p class="over">Collection 01 &nbsp; / &nbsp; Preview</p>
           <h1 id="title">Follow the<br /><em>silver thread.</em></h1>
           <p class="intro">
-            Two hoodies and a map tee trace a way out of the city. The first
-            release from Fibre Morte.
+            Two hoodies and a map tee trace a way out of the city. The first release
+            from Fibre Morte.
           </p>
           <div class="cta">
             <a href="#collection">Explore the collection</a
-            ><a href="fit/">Find my size</a>
+            ><a href="#editions">Later editions</a>
           </div>
         </div>
       </section>
@@ -68,124 +76,292 @@
         <div class="heading">
           <h2 id="collection-title">One price. <em>Every size.</em></h2>
           <p>
-            XS to 5XL. Proposed prices in USD.<br />Design studies only. Orders
+            All three pieces in XS through 5XL.<br />Proposed prices in USD. Orders
             haven’t opened.
           </p>
         </div>
         <div class="pieces">
-          <article id="offset">
-            <div class="frame">
-              <div class="plate">
-                <img
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                  src="images/offset.webp"
-                  alt="Black zip hoodie with an asymmetric collar, front and back design study"
-                /><img class="hem" alt="" src="images/spine.svg" />
-              </div>
-              <div class="views" role="group" aria-label="OFFSET view" hidden>
-                <button aria-pressed="true">Front</button
-                ><button aria-pressed="false">Back</button>
-              </div>
-            </div>
+          <article id="offset" data-id="offset">
             <div class="style">
-              <h3>OFFSET</h3>
+              <h3><a data-piece href="offset.html">OFFSET</a></h3>
               <span>$425</span>
             </div>
-            <p class="kind">Zip-up hoodie</p>
+            <a class="plate" data-piece href="offset.html" aria-label="Explore OFFSET"
+              ><img
+                src="images/offset-0.webp"
+                alt="The diagonal collar and off-centre zipper"
+                loading="lazy"
+                style="--magnify: 1.78; --origin: 49% 32%" /><span class="plus"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path d="M4 12h16M12 4v16" /></svg></span
+            ></a>
+            <div class="views" role="group" aria-label="OFFSET view">
+              <button type="button" data-view="0" aria-pressed="true">Collar</button
+              ><button type="button" data-view="1" aria-pressed="false">Front</button
+              ><button type="button" data-view="2" aria-pressed="false">Back</button>
+            </div>
+            <p class="kind">Asymmetric zip-up</p>
             <p class="description">
-              A high collar folds over a diagonal zipper. A strip of black tape
-              ends above the hem, where the silver Spine picks up the line.
+              The collar folds across the throat. On the back, a strip of black tape
+              stops just above the hem. The silver Spine picks up the line.
             </p>
             <div class="tools">
-              <a href="fit/?cut=offset">Try the fit finder</a
-              ><a href="#exchanges">Exchange terms</a>
+              <a data-piece href="offset.html">View piece</a
+              ><a data-fit href="fit/?cut=offset">Compare fit</a>
             </div>
           </article>
-          <article id="relay">
-            <div class="frame">
-              <div class="plate">
-                <img
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                  src="images/relay.webp"
-                  alt="Charcoal pullover with a raw shoulder seam and cross pull, front and back design study"
-                />
-              </div>
-              <div
-                class="views"
-                role="group"
-                aria-label="RELAY Carbon view"
-                hidden
-              >
-                <button aria-pressed="true">Front</button
-                ><button aria-pressed="false">Back</button>
-              </div>
-            </div>
+          <article id="relay" data-id="relay">
             <div class="style">
-              <h3>RELAY Carbon</h3>
+              <h3><a data-piece href="relay.html">RELAY Carbon</a></h3>
               <span>$395</span>
             </div>
-            <p class="kind">Pullover hoodie</p>
+            <a
+              class="plate"
+              data-piece
+              href="relay.html"
+              aria-label="Explore RELAY Carbon"
+              ><img
+                src="images/relay-study-1.webp"
+                alt="An aged silver cross on the charcoal sleeve zip"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%" /><span class="plus"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path d="M4 12h16M12 4v16" /></svg></span
+            ></a>
+            <div class="views" role="group" aria-label="RELAY Carbon view">
+              <button type="button" data-view="0" aria-pressed="true">Sleeve</button
+              ><button type="button" data-view="1" aria-pressed="false">Front</button
+              ><button type="button" data-view="2" aria-pressed="false">Back</button>
+            </div>
+            <p class="kind">Raw-edge pullover</p>
             <p class="description">
-              A narrow raw edge traces the shoulder. A small cross with an aged
-              silver finish hangs from the sleeve zipper.
+              A fine raw edge follows the shoulders and the pocket openings. Two
+              orange stitches mark the pocket. A small cross hangs from the sleeve
+              zip.
             </p>
             <div class="tools">
-              <a href="fit/?cut=relay">Try the fit finder</a
-              ><a href="#exchanges">Exchange terms</a>
+              <a data-piece href="relay.html">View piece</a
+              ><a data-fit href="fit/?cut=relay">Compare fit</a>
             </div>
           </article>
-          <article id="map">
-            <div class="frame">
-              <div class="plate">
-                <img
-                  width="1536"
-                  height="1024"
-                  loading="lazy"
-                  src="images/map.webp"
-                  alt="Black tee with a fine orange route through the street grid, front and back design study"
-                />
-              </div>
-              <div
-                class="views"
-                role="group"
-                aria-label="The Way Back view"
-                hidden
-              >
-                <button aria-pressed="true">Front</button
-                ><button aria-pressed="false">Back</button>
-              </div>
-            </div>
+          <article id="map" data-id="map">
             <div class="style">
-              <h3>The Way Back</h3>
+              <h3><a data-piece href="map.html">The Way Back</a></h3>
               <span>$145</span>
             </div>
-            <p class="kind">Map T-shirt</p>
-            <p class="description">
-              An orange thread of streets cuts across a black map, turns at the
-              left hip and disappears around the hem.
-            </p>
-            <div class="tools">
-              <a href="#sizing">T-shirt sizing</a
-              ><a href="#exchanges">Exchange terms</a>
+            <a
+              class="plate"
+              data-piece
+              href="map.html"
+              aria-label="Explore The Way Back"
+              ><img
+                src="images/map-1.webp"
+                alt="A street map with a fine orange route on the back of a black tee"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%" /><span class="plus"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path d="M4 12h16M12 4v16" /></svg></span
+            ></a>
+            <div class="views" role="group" aria-label="The Way Back view">
+              <button type="button" data-view="0" aria-pressed="true">Back</button
+              ><button type="button" data-view="1" aria-pressed="false">Front</button
+              ><button type="button" data-view="2" aria-pressed="false">Route</button>
             </div>
+            <p class="kind">RELAY map T-shirt</p>
+            <p class="description">
+              A single orange thread runs from the shoulder blades through the street
+              grid. It turns at the left hip and comes into view just above the front
+              hem.
+            </p>
+            <div class="tools"><a data-piece href="map.html">View piece</a></div>
           </article>
         </div>
-        <noscript
-          >Enable JavaScript to switch between front and back views or use Fit
-          Studio.</noscript
+        <noscript>Open a piece to see more views and details.</noscript>
+        <a class="thread" href="#archives"
+          ><i></i><img src="images/spine.svg" width="30" height="29" alt="" /><i></i
+          ><span>Read the story</span></a
         >
+      </section>
+      <section id="editions" aria-label="First limited edition">
+        <article id="smoke" class="album smoke">
+          <a class="plate" href="smoke.html" aria-label="Inspect Dead Reckoning"
+            ><img
+              src="images/smoke.webp"
+              alt="Sparse smoke and amber crystal lines trace a skull in profile on black cotton"
+              loading="lazy"
+              style="--magnify: 1; --origin: 50% 50%" /><span class="plus"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+              >
+                <path d="M4 12h16M12 4v16" /></svg></span
+          ></a>
+          <div class="album-copy">
+            <p class="over">Sacrament 001 &nbsp; / &nbsp; After launch</p>
+            <h2>Dead Reckoning</h2>
+            <p class="edition-price">$295 USD &nbsp; / &nbsp; Smoke crystal tee</p>
+            <p class="prose">
+              From a distance, a skull. Up close, streets traced in smoke and a river
+              edged in light. The last route out burns amber. Planned as 50 numbered
+              pieces, each with a matching archive card.
+            </p>
+
+            <a class="under" href="smoke.html">Explore Dead Reckoning</a>
+          </div>
+        </article>
+      </section>
+      <section id="sanctuary" aria-labelledby="research">
+        <div class="research-top">
+          <div>
+            <p class="over">Future studies &nbsp; / &nbsp; 06</p>
+            <h2 id="research">Sanctuary</h2>
+          </div>
+          <div>
+            <p>
+              Six studies in what lies beneath the fabric, from a tonal tee to a
+              private commission.
+            </p>
+            <p class="note">
+              All six are untested concepts with no protective rating. Do not rely on
+              them for protection. Proposed prices in USD. Orders are closed.
+            </p>
+          </div>
+        </div>
+        <div class="studies">
+          <a class="study" id="tonal" href="tonal.html"
+            ><small>01</small
+            ><span class="plate"
+              ><img
+                src="images/tonal.webp"
+                alt="A flat study of the tonal black T-shirt with a diagonal seam"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%" /></span
+            ><span class="study-title">Tonal T-shirt</span
+            ><span class="study-kind">Point puncture study</span
+            ><span class="amount">$295</span
+            ><span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="study" id="point" href="point.html"
+            ><small>02</small
+            ><span class="plate"
+              ><img
+                src="images/shell.webp"
+                alt="The shared black OFFSET silhouette laid flat"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%" /></span
+            ><span class="study-title">OFFSET / Point</span
+            ><span class="study-kind">Point puncture study</span
+            ><span class="amount">$695</span
+            ><span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="study" id="edge" href="edge.html"
+            ><small>03</small
+            ><span class="plate"
+              ><img
+                src="images/offset-0.webp"
+                alt="The diagonal collar and off-centre zipper"
+                loading="lazy"
+                style="--magnify: 1.78; --origin: 49% 32%" /></span
+            ><span class="study-title">OFFSET / Edge</span
+            ><span class="study-kind">Stab resistance study</span
+            ><span class="amount">$995</span
+            ><span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="study" id="core" href="core.html"
+            ><small>04</small
+            ><span class="plate"
+              ><img
+                src="images/offset-back.svg"
+                alt="A strip of black tape meets the silver Spine above the back hem"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%" /></span
+            ><span class="study-title">OFFSET / Core</span
+            ><span class="study-kind">Ballistic study</span
+            ><span class="amount">$1,495</span
+            ><span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="study" id="custom" href="custom.html"
+            ><small>05</small
+            ><span class="plate"
+              ><img
+                src="images/silver.webp"
+                alt="A faceted cross pull on a black zip, finish study"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%" /></span
+            ><span class="study-title">OFFSET / Atelier</span
+            ><span class="study-kind">Ballistic study · Custom finish</span
+            ><span class="amount">$2,495</span
+            ><span class="arrow" aria-hidden="true">↗</span></a
+          >
+        </div>
+        <article id="founder" class="album founder">
+          <a class="plate" href="founder.html" aria-label="Inspect Founder’s Edition"
+            ><img
+              src="images/key.webp"
+              alt="A sculpted Gothic cross with openwork detail, proposed sterling finish"
+              loading="lazy"
+              style="--magnify: 1; --origin: 50% 50%" /><span class="plus"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+              >
+                <path d="M4 12h16M12 4v16" /></svg></span
+          ></a>
+          <div class="album-copy">
+            <p class="over">Sanctuary 06 &nbsp; / &nbsp; The Key</p>
+            <h2>Founder’s Edition</h2>
+            <p class="edition-price">$5,000 USD &nbsp; / &nbsp; Private commission</p>
+            <p class="prose">
+              The first two would belong to the founders. A Gothic cross in .925
+              sterling silver would carry a serial number on its reverse. Each
+              hand-finished piece would be fitted to its wearer and paired with a
+              signed archive card.
+            </p>
+            <p class="note">
+              Ballistic design study. Untested concept. No protective rating. Do not
+              rely on this design for protection. Commissions are closed.
+            </p>
+            <a class="under" href="founder.html">Explore Founder’s Edition</a>
+          </div>
+        </article>
       </section>
       <section class="story" id="archives" aria-labelledby="archive-title">
         <div class="sky">
           <img
             src="images/city.webp"
-            alt="Beyond the city wall, a rail line runs along the river"
-            width="2400"
-            height="1024"
+            alt="A railway follows the river beyond the city wall"
+            width="1923"
+            height="818"
             loading="lazy"
           />
         </div>
@@ -200,8 +376,8 @@
               remembered the old fibre tunnels beneath the railway.
             </p>
             <p>
-              One of them commissioned a black coat. Under a strip of tape on
-              the back, a tailor stitched a map in silver thread.
+              One of them commissioned a black coat. Under a strip of tape on the
+              back, a tailor stitched a map in silver thread.
             </p>
             <p>
               Three bars marked the river, the railway and the wall. A line cut
@@ -211,9 +387,25 @@
               <img
                 src="images/spine.svg"
                 alt="The Spine symbol"
-                width="38"
-                height="36"
-              /><span>The Spine</span>
+                width="34"
+                height="32"
+              />The Spine
+            </div>
+            <div class="story-actions" data-id="offset">
+              <a class="under" data-return href="offset.html?view=2">See OFFSET</a
+              ><button class="share" type="button">
+                <svg
+                  width="16"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7H1v10h14V7h-3M8 12V1M4 5l4-4 4 4" />
+                </svg>
+                Share this piece</button
+              ><span class="feedback" role="status"></span>
             </div>
           </div>
         </div>
@@ -226,45 +418,40 @@
         <div class="copy">
           <h3>Compare a favorite hoodie</h3>
           <p>
-            Lay it flat and measure the chest, belly, hem and front length.
-            Compare both cuts in inches or centimetres. The preview uses sample
-            numbers. We’ll publish verified measurements after fit testing.
+            Lay it flat and measure the chest, belly, hem and front length. Compare
+            the two cuts in inches or centimetres. Fit Studio uses sample numbers
+            until we verify physical garments.
           </p>
           <a href="fit/" class="under">Open Fit Studio</a>
-          <h3>T-shirt sizing</h3>
-          <p>
-            The map tee will have its own measurements. Use a tee you like for
-            comparison once the size chart is ready.
-          </p>
           <h3 id="exchanges">Proposed US exchange policy</h3>
           <p>
-            Sales are final for changes of mind and fit preferences. We plan to
-            offer one free exchange for another size of the same piece, subject
-            to stock. Request it within 21 days of delivery. Try it on indoors
-            and keep it unworn, unwashed and tagged.
+            Sales are final for changes of mind and fit preferences. We plan to offer
+            one free exchange for another size of the same piece, subject to stock.
+            Request it within 21 days of delivery. Try it on indoors and keep it
+            unworn, unwashed and tagged.
           </p>
           <p>
-            If the size is sold out, we can’t guarantee a swap. A stockout alone
-            won’t qualify for a fit refund or store credit.
+            If the size is sold out, we can’t guarantee a swap. A stockout alone won’t
+            qualify for a fit refund or store credit. Custom commissions are final for
+            preference or fit.
           </p>
           <p>
             If we send the wrong piece, it arrives damaged, it’s defective or it
             differs materially from our description or measurements, we’ll cover
-            return shipping and offer a refund or replacement. Custom
-            commissions are final for preference or fit. These terms preserve
-            your legal rights.
+            return shipping and offer a refund or replacement. Your legal rights
+            remain intact.
           </p>
           <p class="fine">
-            This collection preview accepts no orders. Final terms will appear
-            before checkout when sales open.
+            This preview accepts no orders. Final terms will appear before checkout
+            when sales open.
           </p>
         </div>
       </section>
     </main>
     <footer>
-      <a href="#top" class="wordmark"
-        ><img src="images/spine.svg" alt="" width="25" height="24" />FIBRE
-        MORTE</a
+      <a class="wordmark" href="./"
+        ><img width="29" height="28" alt="" src="images/spine.svg" />FIBRE MORTE</a
+      ><a class="under" href="./#exchanges">Exchange terms</a
       ><a href="#top">Back to top</a>
     </footer>
   </body>

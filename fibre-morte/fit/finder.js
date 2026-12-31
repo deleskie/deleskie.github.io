@@ -1,4 +1,4 @@
-"use strict";(()=>{var S=["XS","S","M","L","XL","2XL","3XL","4XL","5XL"],F=["Chest width","Belly width","Hem width","Front length"],A={relay:["RELAY Carbon","Pullover hoodie"],offset:["OFFSET","Zip-up hoodie"]},J=[[12,56],[10,56],[9,56],[14,54]],D=(n,r)=>Number.isFinite(n)&&n>=J[r][0]&&n<=J[r][1];function K(n,r=!1){return!n||!Object.hasOwn(A,n.cut)||n.unit!=="in"||typeof n.revision!="string"||!n.revision.trim()||!r&&(n.approved!==!0||n.demo!==!1)||r&&n.demo!==!0||!Number.isFinite(n.drop)||n.drop<2||n.drop>16||!Array.isArray(n.sizes)||n.sizes.length!==S.length?!1:n.sizes.every((l,m)=>{if(!l||l.size!==S[m]||!Array.isArray(l.flat)||l.flat.length!==4||!l.flat.every(D)||l.flat[3]<=n.drop+5)return!1;if(!m)return!0;let o=n.sizes[m-1].flat;return l.flat.every((p,d)=>d<2?p>o[d]:p>=o[d])})}function Z(n){let r=n.trim().replace(",",".");if(/^(?:\d{1,3}(?:\.\d{0,4})?|\.\d{1,4})$/.test(r))return Number(r);let l=r.match(/^(\d{1,3})[ -](\d{1,2})\/(2|4|8|16)$/);return l&&+l[2]<+l[3]?+l[1]+Number(l[2])/Number(l[3]):NaN}function _(n,r){if(!Array.isArray(r)||r.length!==4||!r.every(D))throw Error("Check all four measurements.");let l=[1.2,1.55,.7,.95],m=[.75,.5,1,1.25],o=[2,2,2,2],p=n.sizes.map((v,$)=>{let x=v.flat.map((b,h)=>Math.round((b-r[h])*1e4)/1e4),g=x.every((b,h)=>b>=-m[h]&&b<=o[h]),L=x.reduce((b,h,w)=>b+l[w]*h*h*(h<0?[1.65,2,1.15,1.3][w]:1),0);return{...v,dif:x,close:g,score:L,i:$}}).sort((v,$)=>v.score-$.score||$.i-v.i),d=p.filter(v=>v.close),y=d[0]||p[0],E=d[1]||p.find(v=>Math.abs(v.i-y.i)===1),T=d.length>1&&Math.abs(d[1].score-y.score)<=.6;return{best:y,alternate:E,state:d.length?T?"between":"match":"outside"}}var ee=["relay","offset"].map((n,r)=>({cut:n,unit:"in",revision:"Illustration only",drop:8,demo:!0,approved:!1,sizes:S.map((l,m)=>({size:l,flat:[20+m*1.5-r*.5,19.5+m*1.5-r*.75,17.5+m*1.5-r*.5,25.5+m*.875+r*.5]}))}));var te=`<div class="studio">
+"use strict";(()=>{var B=["XS","S","M","L","XL","2XL","3XL","4XL","5XL"],A=["Chest width","Belly width","Hem width","Front length"],I={relay:["RELAY Carbon","Pullover hoodie"],offset:["OFFSET","Zip-up hoodie"]},ce=[[12,56],[10,56],[9,56],[14,54]],Q=(n,s)=>Number.isFinite(n)&&n>=ce[s][0]&&n<=ce[s][1];function he(n,s=!1){return!n||!Object.hasOwn(I,n.cut)||n.unit!=="in"||typeof n.revision!="string"||!n.revision.trim()||!s&&(n.approved!==!0||n.demo!==!1)||s&&n.demo!==!0||!Number.isFinite(n.drop)||n.drop<2||n.drop>16||!Array.isArray(n.sizes)||n.sizes.length!==B.length?!1:n.sizes.every((l,f)=>{if(!l||l.size!==B[f]||!Array.isArray(l.flat)||l.flat.length!==4||!l.flat.every(Q)||l.flat[3]<=n.drop+5)return!1;if(!f)return!0;let o=n.sizes[f-1].flat;return l.flat.every((c,d)=>d<2?c>o[d]:c>=o[d])})}function G(n){let s=n.trim().replace(",",".");if(/^(?:\d{1,3}(?:\.\d{0,4})?|\.\d{1,4})$/.test(s))return Number(s);let l=s.match(/^(\d{1,3})[ -](\d{1,2})\/(2|4|8|16)$/);return l&&+l[2]<+l[3]?+l[1]+Number(l[2])/Number(l[3]):NaN}function ue(n,s){if(!Array.isArray(s)||s.length!==4||!s.every(Q))throw Error("Check all four measurements.");let l=[1.2,1.55,.7,.95],f=[.75,.5,1,1.25],o=[2,2,2,2],c=n.sizes.map((g,C)=>{let v=g.flat.map((h,w)=>Math.round((h-s[w])*1e4)/1e4),u=v.map((h,w)=>Math.max(-f[w]-h,h-o[w],0)),$=u.every(h=>h===0),L=$?null:u.indexOf(Math.max(...u)),y=v.reduce((h,w,H)=>h+l[H]*w*w*(w<0?[1.65,2,1.15,1.3][H]:1),0);return{...g,dif:v,close:$,reason:L,score:y,i:C}}).sort((g,C)=>g.score-C.score||C.i-g.i),d=c.filter(g=>g.close),M=d[0]||c[0],F=d[1]||c.find(g=>Math.abs(g.i-M.i)===1),R=d.length>1&&Math.abs(d[1].score-M.score)<=.6;return{best:M,alternate:F,state:d.length?R?"between":"match":"outside"}}var me=["relay","offset"].map((n,s)=>({cut:n,unit:"in",revision:"Illustration only",drop:8,demo:!0,approved:!1,sizes:B.map((l,f)=>({size:l,flat:[20+f*1.5-s*.5,19.5+f*1.5-s*.75,17.5+f*1.5-s*.5,25.5+f*.875+s*.5]}))}));var ge=`<div class="studio">
   <header>
     <a href="../" aria-label="Fibre Morte collection" class="brand"
       ><svg aria-hidden="true" viewBox="0 0 120 114">
@@ -95,7 +95,8 @@
         <form novalidate autocomplete="off">
           <div class="inputs"></div>
           <p class="hint">
-            <span aria-hidden="true">i</span><span id="tip"></span>
+            <span aria-hidden="true">i</span
+            ><span id="tip" aria-live="polite"></span>
           </p>
           <p class="error" role="alert" hidden></p>
           <button class="primary" type="submit">Find my size</button>
@@ -106,19 +107,26 @@
           </div>
         </form>
         <div class="result" hidden>
-          <p class="explain"></p>
+          <p class="explain" aria-live="polite"></p>
           <div class="matrix"></div>
           <p class="caveat"></p>
-          <a class="primary" hidden></a>
+
           <button type="button" class="edit primary">Edit measurements</button>
           <div class="extra">
             <button type="button" data-chart>See full size chart</button
             ><button type="button" class="reset">Start over</button>
           </div>
         </div>
+        <button class="undo" hidden type="button">
+          Restore my measurements
+        </button>
+        <label class="remember"
+          ><input type="checkbox" /> Keep measurements in this tab</label
+        >
         <p class="disclosure"></p>
         <p class="terms">
-          <a href="../#collection">View collection</a
+          <a data-return href="../">View piece</a
+          ><a href="../#collection">View collection</a
           ><a href="../#exchanges">Exchange terms</a>
         </p>
       </div>
@@ -134,7 +142,7 @@
     </div>
   </dialog>
 </div>
-`;var oe=`<svg class="hood" viewBox="0 0 370 252" aria-hidden="true">
+`;var xe=`<svg class="hood" viewBox="0 0 370 252" aria-hidden="true">
  <g fill="#292a2b" stroke="#9d9b99" stroke-width="1.5" stroke-linejoin="round">
  <path d="M151 53C143 30 155 3 185 3S227 30 219 53L268 72 342 194 309 211 267 136 268 240H102L103 136 61 211 28 194 102 72Z"/>
  <path fill="none" d="M102 72Q118 93 103 136M268 72Q252 93 267 136M102 223H268M40 179 70 195M330 179 301 195M159 171H211L230 208H140Z"/>
@@ -143,7 +151,7 @@
  <path d="M102 109v12M268 109v12M102 157v12M268 157v12M102 226v12M268 226v12M214 53h12M214 240h12"/>
  </g><g fill="#ff8950"><circle cx="100" cy="115" r="12"/><circle cx="100" cy="163" r="12"/><circle cx="100" cy="232" r="12"/><circle cx="220" cy="53" r="12"/></g>
  <g fill="#121314" font-size="15" font-family="monospace" font-weight="bold" text-anchor="middle"><text x="100" y="120">A</text><text x="100" y="168">B</text><text x="100" y="237">C</text><text x="220" y="58">D</text></g></svg>
-`;var ie=`/* Isolated inside the fit finder's shadow root. */
+`;var be=`/* Isolated inside the fit finder's shadow root. */
 :host {
   display: block;
   color-scheme: dark;
@@ -1237,4 +1245,264 @@ a.brand:hover {
     font-size: 1.18rem;
   }
 }
-`;function ge(n){let r=ee;if(!r.every(e=>K(e,!0)))return;let l={relay:"../images/relay.webp",offset:"../images/offset.webp"},m=n.attachShadow({mode:"open"});m.innerHTML="<style>"+ie+"</style>"+te;let o=e=>m.querySelector(e),p=e=>[...m.querySelectorAll(e)],d=o(".studio > dialog"),y=o("h1"),E=o("form"),T=o(".result"),v=o(".photo"),$=o("#tip"),x=r.find(e=>e.cut===new URLSearchParams(location.search).get("cut"))||r[0],g="in",L=0,b=!0,h=!1,w=[null,null,null,null],j=()=>g==="in"?1:2.54,B=e=>String(Math.round(e*j()*100)/100),q=e=>B(e)+" "+g,P=()=>q(x.drop),Q=F.map((e,t)=>String.fromCharCode(65+t)),O=()=>["Measure straight across the chest between the underarm seams.",`Measure across the belly, ${P()} below the underarm seams.`,"Measure straight across the bottom band without stretching it.","Measure from the high shoulder beside the neck to the front hem."],X=p("[data-mark]"),N=()=>A[x.cut][0],ne=o(".choices"),R=(e,t)=>e.setAttribute("aria-pressed",String(t));o(".disclosure").textContent="Preview only. The measurements are examples. We\u2019ll verify each size on physical samples before orders open.",F.forEach((e,t)=>{let i=document.createElement("label");i.innerHTML=`<span class="field"><b aria-hidden="true" class="letter">${Q[t]}</b>${e}</span><span class="box"><input type="text" autocomplete="off" inputmode="decimal" placeholder="0.00" maxlength="12" aria-describedby="tip"><span>in</span></span>`,o(".inputs").appendChild(i)});let f=p("input"),ae=p(".inputs label"),re=p(".box span");function k(e,t=!1){L=e,X.forEach((i,a)=>i.classList.toggle("active",e===a)),ae.forEach((i,a)=>i.classList.toggle("active",e===a)),$.textContent=O()[e],t&&f[e].focus()}function I(){v.classList.toggle("back",h),o(".guides").hidden=!b,o(".portrait").alt=`${N()} hoodie, ${h?"back":"front"} view`,R(o(".toggle"),b),o(".toggle span").textContent=b?"Hide guides":"Show guides",p(".views button").forEach((e,t)=>R(e,!!t===h))}o(".toggle").onclick=()=>{b=!b,I()},p(".views button").forEach((e,t)=>e.onclick=()=>{h=!!t,I()});function W(e){let t=e!==x,i=e.drop!==x.drop;x=e,t&&i&&(w[1]=null,f[1].value="",V(!1),k(1),$.textContent="The measuring point changed. "+O()[1]),o(".portrait").src=l[e.cut],o(".product").textContent=N(),o(".type").textContent=A[e.cut][1],p(".choices button").forEach((s,c)=>R(s,r[c]===e)),(e.cut==="relay"?[[23.8,46.8,52.4],[24.1,62.3,51.8],[25.7,81.4,48.6],[62,25.3,58.7]]:[[26,47.5,48],[27,63.5,46],[27,82.5,46],[62.5,22,64]]).forEach(([s,c,z],M)=>X[M].style.cssText=`--x:${s}%;--y:${c}%;--w:${z}%`),I(),T.hidden||Y(!1)}r.forEach(e=>{let t=document.createElement("button");t.type="button",t.innerHTML=`<span class="thumb"><img alt=""></span><span><strong>${A[e.cut][0]}</strong><small>${A[e.cut][1]}</small></span>`,t.querySelector("img").src=l[e.cut],t.onclick=()=>{W(e),E.hidden||k(L)},ne.appendChild(t)});function H(e,t){let i=o(".error");i.hidden=t===void 0,i.textContent=t||"",f.forEach((a,s)=>a.setAttribute("aria-invalid",String(s===e))),e!==void 0?(k(e,!0),f[e].setAttribute("aria-describedby","tip alert")):f.forEach(a=>a.setAttribute("aria-describedby","tip"))}o(".error").id="alert",f.forEach((e,t)=>{e.onfocus=()=>{k(t),h&&(h=!1,I())},e.oninput=()=>{w[t]=null,H()}}),X.forEach((e,t)=>e.onclick=()=>{E.hidden&&V(!1),k(t,!0)});function se(e){if(g===e)return;for(let[i,a]of f.entries())if(a.value.trim()&&!Number.isFinite(Z(a.value))){d.close(),H(i,"Check this number before changing units. Try 28.5 or 28 1/2.");return}let t=j();g=e,f.forEach((i,a)=>{i.value.trim()&&(w[a]??=Z(i.value)/t,i.value=B(w[a])),re[a].textContent=g}),p(".topline .units button").forEach(i=>R(i,i.textContent?.trim()===g)),H(),k(L),T.hidden||Y(!1),d.open&&U(d.dataset.kind)}function G(){p(".units button").forEach(e=>{R(e,e.textContent?.trim()===g),e.onclick=()=>se(e.textContent.trim())})}function V(e=!0){y.textContent="Find your fit",E.hidden=!1,T.hidden=!0,o(".intro").hidden=!1,o(".sectionLabel").textContent="Your measurements",H(),k(L,e)}function le(e=!0){f.forEach((t,i)=>{t.value="",w[i]=null}),L=0,b=!0,h=!1,I(),V(e),o(".matrix").replaceChildren(),o(".explain").textContent="",o(".caveat").textContent=""}p(".reset").forEach(e=>e.onclick=()=>le()),o(".example").onclick=()=>{[29,28.25,26.5,30.75].forEach((e,t)=>{f[t].value=B(e),w[t]=e}),H(),k(1),$.textContent="Example loaded. Find your size, or change any measurement."};let de=["the chest","the belly","the hem","the front"],pe=(e,t)=>t===3?e<0?"shorter":"longer":e<0?"narrower":"wider";function ce(e,t,i){let a=e.dif.findIndex((M,u)=>u<3&&M<-.05),s=e.dif[1]<-.05?1:a>=0?a:e.dif.map(Math.abs).indexOf(Math.max(...e.dif.map(Math.abs))),c=e.dif[s],z=`${q(Math.abs(c))} ${pe(c,s)} ${s===3?"in":"at"} ${de[s]}`;if(i==="outside")return`Even the closest option, ${e.size}, is ${z}. Check the four measurements and units before choosing a size.`;if(i==="between"){let M=e.i<t.i?e:t,u=M===e?t:e;return`Both sizes are close. ${u.size} gives you ${q(u.flat[1]-M.flat[1])} more width through the belly than ${M.size}. Compare the length below.`}return e.dif[1]<-.15&&t.i>e.i&&t.dif[1]>0?`${e.size} is ${z} than yours. For more room, ${t.size} adds ${q(t.dif[1])} at the belly compared with yours.`:Math.abs(c)<.01?"All four flat measurements match your favorite hoodie.":`${e.size} is closest overall. It\u2019s ${z} than your favorite hoodie.`}function Y(e=!0){let t=f.map((u,C)=>w[C]??Z(u.value)/j()),i=t.findIndex((u,C)=>!D(u,C));if(i>=0){let u=F[i];return H(i,f[i].value.trim()?`Check ${u.toLowerCase()}. Use a flat measurement in ${g==="in"?"inches":"centimetres"}. Enter decimals or fractions like 28 1/2.`:`Enter the ${u.toLowerCase()} in ${g==="in"?"inches":"centimetres"}.`)}w=t.slice(),H();let{state:a,best:s,alternate:c}=_(x,t);E.hidden=!0,T.hidden=!1,o(".intro").hidden=!0,y.textContent=a==="match"?`Try ${s.size}`:a==="between"?`${S[Math.min(s.i,c.i)]} or ${S[Math.max(s.i,c.i)]}?`:"No close match",o(".sectionLabel").textContent=N()+" comparison",o(".explain").textContent=ce(s,c,a);let z=(u,C=!1)=>`<td${C?' class="highlight"':""}>${B(u)}</td>`;o(".matrix").innerHTML=`<table aria-label="Flat hoodie dimensions in ${g}"><thead><tr><th scope="col">Flat (${g})</th><th scope="col">Yours</th><th scope="col" class="highlight">${s.size}</th><th scope="col">${c.size}</th></tr></thead><tbody>${F.map((u,C)=>`<tr><th scope="row">${u}</th>${z(t[C])}${z(s.flat[C],!0)}${z(c.flat[C])}</tr>`).join("")}</tbody></table>`;let M=a==="outside"?"We\u2019d suggest checking with the studio before ordering.":a==="between"?"Compare both sizes before ordering.":"Check the belly and front length for a comfortable seated fit.";o(".caveat").textContent=M,e&&(y.focus({preventScroll:!0}),(y.getBoundingClientRect().top<0||y.getBoundingClientRect().bottom>innerHeight)&&y.scrollIntoView({block:"start"}))}E.onsubmit=e=>{e.preventDefault(),Y()},o(".edit").onclick=()=>V();function U(e){let t=e==="guide";d.dataset.kind=e,o("#modalTitle").textContent=t?"How to measure":"Size chart";let i=o(".body"),a=`<div class="topline"><strong>${t?"Your favorite hoodie":N()}</strong>${o(".units").outerHTML}</div>`;t?a+=`<p>Zip up your hoodie, lay it face up and smooth it flat. Measure a single layer from edge to edge. Don\u2019t double the widths.</p>${oe}${O().map((s,c)=>`<div class="choiceRow"><b class="letter">${Q[c]}</b><div><strong>${F[c]}</strong>${s}</div></div>`).join("")}`:a+=`<p>Sample data only. Flat garment measurements in ${g==="in"?"inches":"centimetres"}. Measure the belly ${P()} below the underarms.</p><table><thead><tr>${["Size","Chest","Belly","Hem","Length"].map(s=>`<th scope="col">${s}</th>`).join("")}</tr></thead><tbody>${x.sizes.map(s=>`<tr><th scope="row">${s.size}</th>${s.flat.map(c=>`<td>${B(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,i.innerHTML=a,G(),d.open?i.querySelector('[aria-pressed="true"]').focus({preventScroll:!0}):(d.showModal(),d.scrollTop=0)}p("[data-guide]").forEach(e=>e.onclick=()=>U("guide")),p("[data-chart]").forEach(e=>e.onclick=()=>U("chart")),o(".modalbar button").onclick=()=>d.close(),d.onclick=e=>{e.target===d&&d.close()},G(),W(x),k(0)}customElements.get("fm-hoodie-fit")||customElements.define("fm-hoodie-fit",class extends HTMLElement{connectedCallback(){if(!this.shadowRoot)try{ge(this)}catch(n){console.warn("Check the garment chart before enabling the fit finder.",n)}}});})();
+/* Shared artwork, controls and private-by-default comparison. */
+.brand svg {
+  color: var(--white);
+}
+.brand {
+  font-size: 1.1rem;
+  letter-spacing: 0.24em;
+  gap: 14px;
+}
+.model .portrait,
+.thumb img {
+  width: 100%;
+  left: 0;
+}
+.views button {
+  color: #e3e3df;
+  min-height: 44px;
+  padding: 8px 3px;
+}
+.views button[aria-pressed="true"] {
+  border-color: var(--white);
+}
+.remember,
+.undo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cfcecc;
+  font-size: 0.91rem;
+  min-height: 44px;
+  margin: 0 0 4px;
+  cursor: pointer;
+}
+.undo {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--orange);
+}
+.remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+  padding: 0;
+  margin: 0;
+}
+.terms {
+  display: flex;
+  column-gap: 18px;
+  flex-wrap: wrap;
+}
+.terms a {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0;
+  min-height: 40px;
+}
+.outside .highlight {
+  color: inherit;
+  font-weight: 400;
+  background: transparent;
+  text-align: right;
+}
+.primary {
+  background: var(--white);
+}
+.primary:hover {
+  background: white;
+}
+.photo {
+  min-width: 0;
+}
+@container fitstudio (min-width:821px) {
+  .photo {
+    position: sticky;
+    align-self: start;
+    top: 0;
+    height: max(590px, calc(100svh - 76px));
+    min-height: 0;
+  }
+  .model {
+    width: min(103cqw, 82cqh);
+    bottom: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent);
+  }
+  .photo {
+    background: linear-gradient(90deg, #24201e, #716659 42% 58%, #24201e);
+  }
+  .caption {
+    bottom: 12px;
+  }
+  .caption .product {
+    font-size: clamp(1.35rem, 2.2vw, 2.3rem);
+  }
+  .workspace {
+    padding-block: clamp(23px, 3.3vh, 56px);
+  }
+  .choices {
+    margin-block: 18px 20px;
+  }
+  .topline {
+    padding-block: 14px;
+  }
+  .hint {
+    min-height: 1.5rem;
+    margin-block: 14px;
+  }
+  .remember {
+    margin: 0;
+  }
+}
+@container fitstudio (max-width:820px) {
+  .workspace {
+    padding-block: 20px;
+  }
+  .brand {
+    font-size: 0.94rem;
+    letter-spacing: 0.18em;
+    gap: 10px;
+  }
+  .content {
+    max-width: 560px;
+  }
+  .choices {
+    margin-block: 14px;
+  }
+  .photo {
+    height: clamp(142px, 39cqw, 190px);
+    min-height: 0;
+    background: linear-gradient(100deg, #322c29, #72665c 46% 53%, #322c29);
+  }
+  .photo .model {
+    width: min(100cqw, 425px);
+    bottom: auto;
+    top: 49%;
+    transform: translate(-50%, calc(-1 * var(--axis-y, 50%)));
+    mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  }
+  .photo[data-axis="3"] .model,
+  .photo.plain .model {
+    width: 75cqh;
+    top: 0;
+    transform: translateX(-50%);
+    mask-image: none;
+  }
+  .photo .guides button:not(.active) {
+    display: none;
+  }
+  .photo .caption {
+    right: 10px;
+    bottom: 0;
+    left: auto;
+    display: block;
+  }
+  .photo .caption > div:first-child {
+    display: none;
+  }
+  .photo .views {
+    gap: 10px;
+  }
+  .photo .views button {
+    font-size: 0.83rem;
+  }
+  .photo .toggle {
+    font-size: 0.76rem;
+    top: 7px;
+    left: 7px;
+    padding: 6px;
+  }
+  .photo .toggle svg {
+    display: none;
+  }
+  .photo .toggle,
+  .photo .views button {
+    background: #171819bd;
+  }
+  .photo .views button {
+    padding-inline: 7px;
+  }
+  .topline {
+    padding: 10px 0 5px;
+  }
+  .hint {
+    font-size: 0.86rem;
+    min-height: 2.75em;
+    margin: 3px 0 11px;
+  }
+  .show-result .photo {
+    display: none;
+  }
+  .inputs {
+    gap: 12px;
+  }
+  .inputs label {
+    gap: 5px;
+  }
+  .inputs input {
+    height: 44px;
+    scroll-margin-block: 190px 60px;
+  }
+  .error {
+    margin-top: 14px;
+  }
+  .primary {
+    margin-top: 16px;
+    height: 50px;
+  }
+  .intro,
+  .explain {
+    font-size: 0.94rem;
+  }
+  h1 {
+    font-size: 2.45rem;
+  }
+  .units button {
+    height: 38px;
+  }
+  .remember {
+    font-size: 0.86rem;
+  }
+}
+@container fitstudio (max-width:580px) {
+  .brand {
+    font-size: 0.84rem;
+    letter-spacing: 0.13em;
+    gap: 7px;
+  }
+  .sectionLabel {
+    font-size: 0.94rem;
+  }
+}
+@container fitstudio (max-width:385px) {
+  .brand {
+    font-size: 0.73rem;
+    letter-spacing: 0.08em;
+  }
+  .brand svg {
+    width: 17px;
+  }
+  .workspace {
+    padding-top: 14px;
+  }
+  .eyebrow {
+    font-size: 0.67rem;
+  }
+  .sectionLabel {
+    font-size: 0.86rem;
+  }
+  .choices {
+    gap: 7px;
+  }
+  .choices strong {
+    font-size: 0.77rem;
+  }
+  .choices small {
+    font-size: 0.71rem;
+  }
+  .photo .toggle {
+    font-size: 0.69rem;
+  }
+}
+`;function Ee(n){let s=me;if(!s.every(e=>he(e,!0)))return;let l={relay:"../images/relay-0.webp",offset:"../images/offset-0.webp"},f=n.attachShadow({mode:"open"});f.innerHTML="<style>"+be+"</style>"+ge;let o=e=>f.querySelector(e),c=e=>[...f.querySelectorAll(e)],d=o(".studio > dialog"),M=o("h1"),F=o("form"),R=o(".result"),g=o(".photo"),C=o("#tip"),v=s.find(e=>e.cut===new URLSearchParams(location.search).get("cut"))||s[0],u="in",$=0,L=!0,y=!1,h=[null,null,null,null],w=o(".remember input"),H=o(".undo"),Z="fm.comparison.v1",_=new URLSearchParams(location.search),fe=_.get("cut"),U=_.get("view"),S=null;function ee(){return{values:x.map(e=>e.value),raw:h.slice(),unit:u}}function q(){try{w.checked?sessionStorage.setItem(Z,JSON.stringify(S??ee())):sessionStorage.removeItem(Z)}catch{w.checked=!1,C.textContent="This browser can\u2019t keep measurements. Leave this page open."}}function te(e){!Array.isArray(e.values)||e.values.length!==4||!e.values.every(t=>typeof t=="string"&&t.length<=12)||!Array.isArray(e.raw)||e.raw.length!==4||!e.raw.every(t=>t===null||Number.isFinite(t))||(ne(e.unit==="cm"?"cm":"in"),h=e.raw.slice(),x.forEach((t,a)=>t.value=e.values[a]))}w.onchange=q,H.onclick=()=>{if(!S)return;let e=S;S=null,H.hidden=!0,se(!1),te(e),q(),k(0,!0)};let J=()=>u==="in"?1:2.54,D=e=>String(Math.round(e*J()*100)/100),N=e=>D(e)+" "+u,oe=()=>N(v.drop),ie=A.map((e,t)=>String.fromCharCode(65+t)),X=()=>["Measure straight across the chest between the underarm seams.",`Measure across the belly, ${oe()} below the underarm seams.`,"Measure straight across the bottom band without stretching it.","Measure from the high shoulder beside the neck to the front hem."],j=c("[data-mark]"),V=()=>I[v.cut][0],ve=o(".choices"),O=(e,t)=>e.setAttribute("aria-pressed",String(t));o(".disclosure").textContent="Sample chart only. We\u2019ll verify sizes on physical garments before orders open. Your measurements stay in your browser.",A.forEach((e,t)=>{let a=document.createElement("label");a.innerHTML=`<span class="field"><b aria-hidden="true" class="letter">${ie[t]}</b>${e}</span><span class="box"><input type="text" autocomplete="off" inputmode="decimal" placeholder="0.00" maxlength="12" aria-describedby="tip"><span>in</span></span>`,o(".inputs").appendChild(a)});let x=c(".inputs input"),we=c(".inputs label"),ye=c(".box span");function k(e,t=!1){$=e,j.forEach((a,i)=>a.classList.toggle("active",e===i)),we.forEach((a,i)=>a.classList.toggle("active",e===i)),C.textContent=X()[e],g.dataset.axis=String(e),g.style.setProperty("--axis-y",j[e].style.getPropertyValue("--y")),t&&x[e].focus()}function P(){g.classList.toggle("back",y),g.classList.toggle("plain",!L||y),o(".portrait").src=y?v.cut==="offset"?"../images/offset-back.svg":"../images/relay-1.webp":l[v.cut],o(".guides").hidden=!L,o(".portrait").alt=`${V()} hoodie, ${y?"back":"front"} view`,O(o(".toggle"),L),o(".toggle span").textContent=L?"Hide guides":"Show guides",c(".views button").forEach((e,t)=>O(e,!!t===y))}o(".toggle").onclick=()=>{L=!L,P()},c(".views button").forEach((e,t)=>e.onclick=()=>{y=!!t,P()});function ae(e){let t=e!==v,a=e.drop!==v.drop;v=e,t&&a&&(h[1]=null,x[1].value="",Y(!1),k(1),C.textContent="The measuring point changed. "+X()[1]);let i=new URL(location.href);i.searchParams.delete("view"),i.searchParams.set("cut",e.cut);let r=new URL("../"+e.cut+".html",i);fe===e.cut&&U&&/^\d{1,2}$/.test(U)&&(i.searchParams.set("view",U),r.searchParams.set("view",U)),i.href!==location.href&&history.replaceState(null,"",i);let m=o("[data-return]");m.href=r.href,m.textContent="View "+V(),o(".product").textContent=V(),o(".type").textContent=I[e.cut][1],c(".choices button").forEach((b,p)=>O(b,s[p]===e)),(e.cut==="relay"?[[23.8,46.8,52.4],[24.1,62.3,51.8],[25.7,81.4,48.6],[62,25.3,58.7]]:[[26,47.5,48],[27,63.5,46],[27,82.5,46],[62.5,22,64]]).forEach(([b,p,z],Me)=>j[Me].style.cssText=`--x:${b}%;--y:${p}%;--w:${z}%`),P(),k($),R.hidden||K(!1)}s.forEach(e=>{let t=document.createElement("button");t.type="button",t.innerHTML=`<span class="thumb"><img alt=""></span><span><strong>${I[e.cut][0]}</strong><small>${I[e.cut][1]}</small></span>`,t.querySelector("img").src=l[e.cut],t.onclick=()=>{ae(e)},ve.appendChild(t)});function T(e,t){let a=o(".error");a.hidden=t===void 0,a.textContent=t||"",x.forEach((i,r)=>i.setAttribute("aria-invalid",String(r===e))),e!==void 0?(k(e,!0),x[e].setAttribute("aria-describedby","tip alert")):x.forEach(i=>i.setAttribute("aria-describedby","tip"))}o(".error").id="alert",x.forEach((e,t)=>{e.onfocus=()=>{k(t),y&&(y=!1,P())},e.oninput=()=>{h[t]=null,q(),T()}}),j.forEach((e,t)=>e.onclick=()=>{F.hidden&&Y(!1),k(t,!0)});function ne(e){if(u===e)return;for(let[a,i]of x.entries())if(i.value.trim()&&!Number.isFinite(G(i.value))){d.close(),T(a,"Check this number before changing units. Try 28.5 or 28 1/2.");return}let t=J();u=e,x.forEach((a,i)=>{a.value.trim()&&(h[i]??=G(a.value)/t,a.value=D(h[i])),ye[i].textContent=u}),c(".topline .units button").forEach(a=>O(a,a.textContent?.trim()===u)),T(),k($),R.hidden||K(!1),d.open&&W(d.dataset.kind),q()}function re(){c(".units button").forEach(e=>{O(e,e.textContent?.trim()===u),e.onclick=()=>ne(e.textContent.trim())})}function Y(e=!0){M.textContent="Find your fit",o(".studio").classList.remove("show-result"),F.hidden=!1,R.hidden=!0,o(".intro").hidden=!1,o(".sectionLabel").textContent="Your measurements",T(),k($,e)}function se(e=!0){x.forEach((t,a)=>{t.value="",h[a]=null}),S=null,H.hidden=!0;try{sessionStorage.removeItem(Z)}catch{}$=0,L=!0,y=!1,P(),Y(e),o(".matrix").replaceChildren(),o(".explain").textContent="",o(".caveat").textContent=""}c(".reset").forEach(e=>e.onclick=()=>se()),o(".example").onclick=()=>{x.some(e=>e.value.trim())&&!S&&(S=ee(),H.hidden=!1),[24.5,23.75,22,28.125].forEach((e,t)=>{x[t].value=D(e),h[t]=e}),T(),k(1),C.textContent="Example loaded. Find your size, or change any measurement."};let ke=["the chest","the belly","the hem","the front"],le=(e,t)=>t===3?e<0?"shorter":"longer":e<0?"narrower":"wider";function ze(e,t,a){let i=e.dif.findIndex((b,p)=>p<3&&b<-.05),r=e.reason??(e.dif[1]<-.05?1:i>=0?i:e.dif.map(Math.abs).indexOf(Math.max(...e.dif.map(Math.abs)))),m=e.dif[r],E=`${N(Math.abs(m))} ${le(m,r)} ${r===3?"in":"at"} ${ke[r]}`;if(a==="outside"){let b=t.dif[r],p=Math.abs(b)<.01?"matches this measurement":"is "+N(Math.abs(b))+" "+le(b,r);return e.size+" is "+E+" than yours. "+t.size+" "+p+". Neither size is close across all four measurements."}if(a==="between"){let b=e.i<t.i?e:t,p=b===e?t:e;return`Both sizes are close. ${p.size} gives you ${N(p.flat[1]-b.flat[1])} more width through the belly than ${b.size}. Compare the length below.`}return e.dif[1]<-.15&&t.i>e.i&&t.dif[1]>0?`${e.size} is ${E} than yours. For more room, ${t.size} adds ${N(t.dif[1])} at the belly compared with yours.`:Math.abs(m)<.01?"All four flat measurements match your favorite hoodie.":`${e.size} is closest overall. It\u2019s ${E} than your favorite hoodie.`}function K(e=!0){let t=x.map((p,z)=>h[z]??G(p.value)/J()),a=t.findIndex((p,z)=>!Q(p,z));if(a>=0){let p=A[a];return T(a,x[a].value.trim()?`Check ${p.toLowerCase()}. Use a flat measurement in ${u==="in"?"inches":"centimetres"}. Enter decimals or fractions like 28 1/2.`:`Enter the ${p.toLowerCase()} in ${u==="in"?"inches":"centimetres"}.`)}h=t.slice(),T();let{state:i,best:r,alternate:m}=ue(v,t);o(".studio").classList.add("show-result"),F.hidden=!0,R.hidden=!1,o(".intro").hidden=!0,M.textContent=i==="match"?`Try ${r.size}`:i==="between"?`${B[Math.min(r.i,m.i)]} or ${B[Math.max(r.i,m.i)]}?`:"No close match",o(".sectionLabel").textContent=V()+" comparison",o(".explain").textContent=ze(r,m,i),o(".matrix").classList.toggle("outside",i==="outside"),o(".edit").textContent=i==="outside"?"Recheck "+A[r.reason].toLowerCase():"Edit measurements",i==="outside"&&k(r.reason);let E=(p,z=!1)=>`<td${z?' class="highlight"':""}>${D(p)}</td>`;o(".matrix").innerHTML=`<table aria-label="Flat hoodie dimensions in ${u}"><thead><tr><th scope="col">Flat (${u})</th><th scope="col">Yours</th><th scope="col" class="highlight">${r.size}</th><th scope="col">${m.size}</th></tr></thead><tbody>${A.map((p,z)=>`<tr><th scope="row">${p}</th>${E(t[z])}${E(r.flat[z],!0)}${E(m.flat[z])}</tr>`).join("")}</tbody></table>`;let b=i==="outside"?"Check your units. "+X()[r.reason]:i==="between"?"Compare both sizes before ordering.":"Check the belly and front length for a comfortable seated fit.";o(".caveat").textContent=b,e&&(M.focus({preventScroll:!0}),(M.getBoundingClientRect().top<0||M.getBoundingClientRect().bottom>innerHeight)&&M.scrollIntoView({block:"start"}))}F.onsubmit=e=>{e.preventDefault(),K()},o(".edit").onclick=()=>Y();function W(e){let t=e==="guide";d.dataset.kind=e,o("#modalTitle").textContent=t?"How to measure":"Size chart";let a=o(".body"),i=`<div class="topline"><strong>${t?"Your favorite hoodie":V()}</strong>${o(".units").outerHTML}</div>`;t?i+=`<p>Zip up your hoodie, lay it face up and smooth it flat. Measure a single layer from edge to edge. Don\u2019t double the widths.</p>${xe}${X().map((r,m)=>`<div class="choiceRow"><b class="letter">${ie[m]}</b><div><strong>${A[m]}</strong>${r}</div></div>`).join("")}`:i+=`<p>Sample data only. Flat garment measurements in ${u==="in"?"inches":"centimetres"}. Measure the belly ${oe()} below the underarms.</p><table><thead><tr>${["Size","Chest","Belly","Hem","Length"].map(r=>`<th scope="col">${r}</th>`).join("")}</tr></thead><tbody>${v.sizes.map(r=>`<tr><th scope="row">${r.size}</th>${r.flat.map(m=>`<td>${D(m)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,a.innerHTML=i,re(),d.open?a.querySelector('[aria-pressed="true"]').focus({preventScroll:!0}):(d.showModal(),d.scrollTop=0)}c("[data-guide]").forEach(e=>e.onclick=()=>W("guide")),c("[data-chart]").forEach(e=>e.onclick=()=>W("chart")),o(".modalbar button").onclick=()=>d.close(),d.onclick=e=>{e.target===d&&d.close()};let de=matchMedia("(max-width:820px)");function pe(){de.matches?(o(".topline").before(g),o(".inputs").before(o(".hint"))):(o("main").prepend(g),o(".inputs").after(o(".hint")))}pe(),de.addEventListener("change",pe),re(),ae(v);try{let e=sessionStorage.getItem(Z);if(e){let t=JSON.parse(e);w.checked=!0,te(t),q()}}catch{w.checked=!1}k(0)}customElements.get("fm-hoodie-fit")||customElements.define("fm-hoodie-fit",class extends HTMLElement{connectedCallback(){if(!this.shadowRoot)try{Ee(this)}catch(n){console.warn("Check the garment chart before enabling the fit finder.",n)}}});})();

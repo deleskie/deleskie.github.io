@@ -1,3 +1,4 @@
+import { render } from "./render";
 import { build } from "esbuild";
 const options = {
   bundle: true,
@@ -6,6 +7,7 @@ const options = {
   target: "es2022",
 };
 async function generate() {
+  await render();
   await build({
     ...options,
     entryPoints: ["src/fibre-morte/collection.ts"],

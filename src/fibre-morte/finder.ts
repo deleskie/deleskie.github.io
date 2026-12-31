@@ -17,8 +17,8 @@ function init(el: HTMLElement) {
   const choices = DEMO;
   if (!choices.every((c) => validChart(c, true))) return;
   const images = {
-    relay: "../images/relay.webp",
-    offset: "../images/offset.webp",
+    relay: "../images/relay-0.webp",
+    offset: "../images/offset-0.webp",
   };
   const root = el.attachShadow({ mode: "open" });
   root.innerHTML = "<style>" + STYLE + "</style>" + PANEL;
@@ -42,6 +42,56 @@ function init(el: HTMLElement) {
     showGuide = true,
     back = false;
   let original: (number | null)[] = [null, null, null, null];
+  const remember = $<HTMLInputElement>(".remember input");
+  const undo = $<HTMLButtonElement>(".undo");
+  const tabKey = "fm.comparison.v1";
+  const entry = new URLSearchParams(location.search);
+  const fromCut = entry.get("cut"),
+    fromView = entry.get("view");
+  type Draft = { values: string[]; raw: (number | null)[]; unit: string };
+  let beforeExample: Draft | null = null;
+  function snapshot(): Draft {
+    return { values: inputs.map((b) => b.value), raw: original.slice(), unit };
+  }
+  function saveDraft() {
+    try {
+      if (remember.checked)
+        sessionStorage.setItem(
+          tabKey,
+          JSON.stringify(beforeExample ?? snapshot()),
+        );
+      else sessionStorage.removeItem(tabKey);
+    } catch {
+      remember.checked = false;
+      help.textContent =
+        "This browser can’t keep measurements. Leave this page open.";
+    }
+  }
+  function restore(d: Draft) {
+    if (
+      !Array.isArray(d.values) ||
+      d.values.length !== 4 ||
+      !d.values.every((t) => typeof t === "string" && t.length <= 12) ||
+      !Array.isArray(d.raw) ||
+      d.raw.length !== 4 ||
+      !d.raw.every((t) => t === null || Number.isFinite(t))
+    )
+      return;
+    changeUnits(d.unit === "cm" ? "cm" : "in");
+    original = d.raw.slice();
+    inputs.forEach((b, i) => (b.value = d.values[i]));
+  }
+  remember.onchange = saveDraft;
+  undo.onclick = () => {
+    if (!beforeExample) return;
+    const draft = beforeExample;
+    beforeExample = null;
+    undo.hidden = true;
+    clear(false);
+    restore(draft);
+    saveDraft();
+    active(0, true);
+  };
   const mult = () => (unit === "in" ? 1 : 2.54);
   const number = (v: number) => String(Math.round(v * mult() * 100) / 100);
   const size = (v: number) => number(v) + " " + unit;
@@ -59,13 +109,13 @@ function init(el: HTMLElement) {
   const tone = (b: HTMLElement, value: boolean) =>
     b.setAttribute("aria-pressed", String(value));
   $(".disclosure").textContent =
-    "Preview only. The measurements are examples. We’ll verify each size on physical samples before orders open.";
+    "Sample chart only. We’ll verify sizes on physical garments before orders open. Your measurements stay in your browser.";
   FIELDS.forEach((field, k) => {
     const label = document.createElement("label");
     label.innerHTML = `<span class="field"><b aria-hidden="true" class="letter">${labels[k]}</b>${field}</span><span class="box"><input type="text" autocomplete="off" inputmode="decimal" placeholder="0.00" maxlength="12" aria-describedby="tip"><span>in</span></span>`;
     $(".inputs").appendChild(label);
   });
-  const inputs = $$<HTMLInputElement>("input");
+  const inputs = $$<HTMLInputElement>(".inputs input");
   const fieldNames = $$(".inputs label");
   const descriptions = $$(".box span");
   function active(k: number, focus = false) {
@@ -73,10 +123,18 @@ function init(el: HTMLElement) {
     marks.forEach((b, i) => b.classList.toggle("active", k === i));
     fieldNames.forEach((b, i) => b.classList.toggle("active", k === i));
     help.textContent = tips()[k];
+    photo.dataset.axis = String(k);
+    photo.style.setProperty("--axis-y", marks[k].style.getPropertyValue("--y"));
     if (focus) inputs[k].focus();
   }
   function displayPhoto() {
     photo.classList.toggle("back", back);
+    photo.classList.toggle("plain", !showGuide || back);
+    $<HTMLImageElement>(".portrait").src = back
+      ? chart.cut === "offset"
+        ? "../images/offset-back.svg"
+        : "../images/relay-1.webp"
+      : images[chart.cut];
     $(".guides").hidden = !showGuide;
     $<HTMLImageElement>(".portrait").alt =
       `${head()} hoodie, ${back ? "back" : "front"} view`;
@@ -106,7 +164,18 @@ function init(el: HTMLElement) {
       active(1);
       help.textContent = "The measuring point changed. " + tips()[1];
     }
-    $<HTMLImageElement>(".portrait").src = images[c.cut];
+    const u = new URL(location.href);
+    u.searchParams.delete("view");
+    u.searchParams.set("cut", c.cut);
+    const to = new URL("../" + c.cut + ".html", u);
+    if (fromCut === c.cut && fromView && /^\d{1,2}$/.test(fromView)) {
+      u.searchParams.set("view", fromView);
+      to.searchParams.set("view", fromView);
+    }
+    if (u.href !== location.href) history.replaceState(null, "", u);
+    const ret = $<HTMLAnchorElement>("[data-return]");
+    ret.href = to.href;
+    ret.textContent = "View " + head();
     $(".product").textContent = head();
     $(".type").textContent = CUTS[c.cut][1];
     $$(".choices button").forEach((b, i) => tone(b, choices[i] === c));
@@ -129,6 +198,7 @@ function init(el: HTMLElement) {
         (marks[i].style.cssText = `--x:${x}%;--y:${y}%;--w:${w}%`),
     );
     displayPhoto();
+    active(selected);
     if (!result.hidden) showResult(false);
   }
   choices.forEach((c) => {
@@ -138,7 +208,6 @@ function init(el: HTMLElement) {
     b.querySelector("img")!.src = images[c.cut];
     b.onclick = () => {
       selectChart(c);
-      if (!form.hidden) active(selected);
     };
     productButtons.appendChild(b);
   });
@@ -165,6 +234,7 @@ function init(el: HTMLElement) {
     };
     inp.oninput = () => {
       original[i] = null;
+      saveDraft();
       error();
     };
   });
@@ -203,6 +273,7 @@ function init(el: HTMLElement) {
     active(selected);
     if (!result.hidden) showResult(false);
     if (dialog.open) showModal(dialog.dataset.kind!);
+    saveDraft();
   }
   function hookUnits() {
     $$(".units button").forEach((b) => {
@@ -212,6 +283,7 @@ function init(el: HTMLElement) {
   }
   function start(focus = true) {
     cap.textContent = "Find your fit";
+    $(".studio").classList.remove("show-result");
     form.hidden = false;
     result.hidden = true;
     $(".intro").hidden = false;
@@ -224,6 +296,13 @@ function init(el: HTMLElement) {
       inp.value = "";
       original[i] = null;
     });
+    beforeExample = null;
+    undo.hidden = true;
+    try {
+      sessionStorage.removeItem(tabKey);
+    } catch {
+      /* Ephemeral mode */
+    }
     selected = 0;
     showGuide = true;
     back = false;
@@ -235,7 +314,11 @@ function init(el: HTMLElement) {
   }
   $$(".reset").forEach((b) => (b.onclick = () => clear()));
   $(".example").onclick = () => {
-    [29, 28.25, 26.5, 30.75].forEach((v, i) => {
+    if (inputs.some((el) => el.value.trim()) && !beforeExample) {
+      beforeExample = snapshot();
+      undo.hidden = false;
+    }
+    [24.5, 23.75, 22, 28.125].forEach((v, i) => {
       inputs[i].value = number(v);
       original[i] = v;
     });
@@ -250,15 +333,33 @@ function init(el: HTMLElement) {
   function explain(best: Match, other: Match, state: string) {
     const tighter = best.dif.findIndex((d, i) => i < 3 && d < -0.05);
     const k =
-      best.dif[1] < -0.05
+      best.reason ??
+      (best.dif[1] < -0.05
         ? 1
         : tighter >= 0
           ? tighter
-          : best.dif.map(Math.abs).indexOf(Math.max(...best.dif.map(Math.abs)));
+          : best.dif
+              .map(Math.abs)
+              .indexOf(Math.max(...best.dif.map(Math.abs))));
     const delta = best.dif[k];
     const how = `${size(Math.abs(delta))} ${relation(delta, k)} ${k === 3 ? "in" : "at"} ${noun[k]}`;
-    if (state === "outside")
-      return `Even the closest option, ${best.size}, is ${how}. Check the four measurements and units before choosing a size.`;
+    if (state === "outside") {
+      const alongside = other.dif[k];
+      const comparison =
+        Math.abs(alongside) < 0.01
+          ? "matches this measurement"
+          : "is " + size(Math.abs(alongside)) + " " + relation(alongside, k);
+      return (
+        best.size +
+        " is " +
+        how +
+        " than yours. " +
+        other.size +
+        " " +
+        comparison +
+        ". Neither size is close across all four measurements."
+      );
+    }
     if (state === "between") {
       const small = best.i < other.i ? best : other,
         big = small === best ? other : best;
@@ -287,6 +388,7 @@ function init(el: HTMLElement) {
     original = values.slice();
     error();
     const { state, best, alternate: alt } = compareFit(chart, values);
+    $(".studio").classList.add("show-result");
     form.hidden = true;
     result.hidden = false;
     $(".intro").hidden = true;
@@ -298,13 +400,19 @@ function init(el: HTMLElement) {
           : "No close match";
     $(".sectionLabel").textContent = head() + " comparison";
     $(".explain").textContent = explain(best, alt, state);
+    $(".matrix").classList.toggle("outside", state === "outside");
+    $(".edit").textContent =
+      state === "outside"
+        ? "Recheck " + FIELDS[best.reason!].toLowerCase()
+        : "Edit measurements";
+    if (state === "outside") active(best.reason!);
     const cell = (v: number, h = false) =>
       `<td${h ? ' class="highlight"' : ""}>${number(v)}</td>`;
     $(".matrix").innerHTML =
       `<table aria-label="Flat hoodie dimensions in ${unit}"><thead><tr><th scope="col">Flat (${unit})</th><th scope="col">Yours</th><th scope="col" class="highlight">${best.size}</th><th scope="col">${alt.size}</th></tr></thead><tbody>${FIELDS.map((field, k) => `<tr><th scope="row">${field}</th>${cell(values[k])}${cell(best.flat[k], true)}${cell(alt.flat[k])}</tr>`).join("")}</tbody></table>`;
     const tip =
       state === "outside"
-        ? "We’d suggest checking with the studio before ordering."
+        ? "Check your units. " + tips()[best.reason!]
         : state === "between"
           ? "Compare both sizes before ordering."
           : "Check the belly and front length for a comfortable seated fit.";
@@ -355,8 +463,31 @@ function init(el: HTMLElement) {
   dialog.onclick = (e) => {
     if (e.target === dialog) dialog.close();
   };
+  const mobile = matchMedia("(max-width:820px)");
+  function placeGuide() {
+    if (mobile.matches) {
+      $(".topline").before(photo);
+      $(".inputs").before($(".hint"));
+    } else {
+      $("main").prepend(photo);
+      $(".inputs").after($(".hint"));
+    }
+  }
+  placeGuide();
+  mobile.addEventListener("change", placeGuide);
   hookUnits();
   selectChart(chart);
+  try {
+    const raw = sessionStorage.getItem(tabKey);
+    if (raw) {
+      const draft = JSON.parse(raw) as Draft;
+      remember.checked = true;
+      restore(draft);
+      saveDraft();
+    }
+  } catch {
+    remember.checked = false;
+  }
   active(0);
 }
 if (!customElements.get("fm-hoodie-fit"))
